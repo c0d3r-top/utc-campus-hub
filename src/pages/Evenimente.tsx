@@ -87,6 +87,7 @@ const Evenimente = () => {
       time: "11:00",
       locationKey: "events.event9Location",
       type: "promotion",
+      featured: true,
       mapLink: "https://www.google.com/maps/search/?api=1&query=Aula%20Alexandru%20Dom%C8%99a%2C%20str.%20Constantin%20Daicoviciu%2015%2C%20Cluj-Napoca",
     },
   ];
@@ -161,16 +162,32 @@ const Evenimente = () => {
                         <Wrapper
                           key={event.id}
                           {...wrapperProps}
-                          className={`bg-white rounded-xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-all group block ${event.link ? "cursor-pointer" : ""}`}
+                          className={`rounded-xl p-6 transition-all group block ${
+                            event.featured
+                              ? "bg-gradient-to-r from-[#BE1E2D]/[0.07] via-white to-white border border-[#BE1E2D]/30 border-l-4 border-l-[#BE1E2D] shadow-md hover:shadow-lg"
+                              : "bg-white shadow-sm border border-gray-100 hover:shadow-md"
+                          } ${event.link ? "cursor-pointer" : ""}`}
                         >
                           <div className="flex items-start gap-4">
                             {/* Date Badge */}
                             <div className="flex-shrink-0 text-center">
-                              <div className="w-16 h-16 bg-[#BE1E2D]/10 rounded-lg flex flex-col items-center justify-center">
-                                <span className="text-2xl font-bold text-[#BE1E2D]">
+                              <div
+                                className={`w-16 h-16 rounded-lg flex flex-col items-center justify-center ${
+                                  event.featured ? "bg-[#BE1E2D] shadow-sm" : "bg-[#BE1E2D]/10"
+                                }`}
+                              >
+                                <span
+                                  className={`text-2xl font-bold ${
+                                    event.featured ? "text-white" : "text-[#BE1E2D]"
+                                  }`}
+                                >
                                   {new Date(event.date).getDate()}
                                 </span>
-                                <span className="text-xs text-[#BE1E2D] uppercase">
+                                <span
+                                  className={`text-xs uppercase ${
+                                    event.featured ? "text-white/85" : "text-[#BE1E2D]"
+                                  }`}
+                                >
                                   {new Date(event.date).toLocaleDateString("ro-RO", { month: "short" })}
                                 </span>
                               </div>
@@ -179,12 +196,21 @@ const Evenimente = () => {
                             {/* Event Details */}
                             <div className="flex-1">
                               <div className="flex items-center gap-2 mb-2">
+                                {event.featured && (
+                                  <span className="px-2.5 py-0.5 rounded-full bg-[#BE1E2D] text-white text-[10px] font-bold uppercase tracking-wider">
+                                    {t("events.conferenceBadge")}
+                                  </span>
+                                )}
                                 <span className={`w-2 h-2 rounded-full ${getEventTypeColor(event.type)}`}></span>
                                 <span className="text-xs font-medium text-[#666] uppercase">
                                   {t(`events.type.${event.type}`)}
                                 </span>
                               </div>
-                              <h3 className="text-lg font-semibold text-[#2b2b2b] mb-2 group-hover:text-[#BE1E2D] transition-colors">
+                              <h3
+                                className={`font-semibold text-[#2b2b2b] mb-2 group-hover:text-[#BE1E2D] transition-colors ${
+                                  event.featured ? "text-xl" : "text-lg"
+                                }`}
+                              >
                                 {t(event.titleKey)}
                               </h3>
                               <p className="text-sm text-[#666] mb-3">

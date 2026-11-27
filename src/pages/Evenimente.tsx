@@ -61,6 +61,24 @@ const Evenimente = () => {
       type: "promotion",
       link: "/galerie-foto#ev4",
     },
+    {
+      id: 6,
+      titleKey: "events.event7Title",
+      descKey: "events.event7Desc",
+      date: "2026-10-07",
+      time: "15:45",
+      locationKey: "events.event7Location",
+      type: "promotion",
+    },
+    {
+      id: 7,
+      titleKey: "events.event8Title",
+      descKey: "events.event8Desc",
+      date: "2026-11-04",
+      time: "15:45",
+      locationKey: "events.event8Location",
+      type: "promotion",
+    },
   ];
 
   const getEventTypeColor = (type: string) => {

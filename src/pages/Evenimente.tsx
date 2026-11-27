@@ -79,6 +79,15 @@ const Evenimente = () => {
       locationKey: "events.event8Location",
       type: "promotion",
     },
+    {
+      id: 8,
+      titleKey: "events.event9Title",
+      descKey: "events.event9Desc",
+      date: "2026-12-09",
+      time: "15:45",
+      locationKey: "events.event9Location",
+      type: "promotion",
+    },
   ];
 
   const getEventTypeColor = (type: string) => {

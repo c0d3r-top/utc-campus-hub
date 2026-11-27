@@ -84,9 +84,10 @@ const Evenimente = () => {
       titleKey: "events.event9Title",
       descKey: "events.event9Desc",
       date: "2026-12-09",
-      time: "15:45",
+      time: "11:00",
       locationKey: "events.event9Location",
       type: "promotion",
+      mapLink: "https://www.google.com/maps/search/?api=1&query=Aula%20Alexandru%20Dom%C8%99a%2C%20str.%20Constantin%20Daicoviciu%2015%2C%20Cluj-Napoca",
     },
   ];
 
@@ -209,6 +210,18 @@ const Evenimente = () => {
                                 >
                                   <Video className="w-4 h-4" />
                                   {t("events.joinMeeting")}
+                                </a>
+                              )}
+                              {event.mapLink && (
+                                <a
+                                  href={event.mapLink}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  onClick={(e) => e.stopPropagation()}
+                                  className="inline-flex items-center gap-1 mt-3 text-sm font-medium text-[#BE1E2D] hover:underline"
+                                >
+                                  <MapPin className="w-4 h-4" />
+                                  {t("events.viewOnMap")}
                                 </a>
                               )}
                               {event.link && (

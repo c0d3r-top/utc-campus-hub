@@ -1,4 +1,4 @@
-import { Calendar, MapPin, Clock, Users, ChevronRight, Video, Images } from "lucide-react";
+import { Calendar, MapPin, Clock, Users, ChevronRight, Video, Images, FileText, ClipboardList, Image as ImageIcon } from "lucide-react";
 import UTCNHeader from "@/components/UTCNHeader";
 import ProjectFooter from "@/components/ProjectFooter";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -249,6 +249,28 @@ const Evenimente = () => {
                                   <MapPin className="w-4 h-4" />
                                   {t("events.viewOnMap")}
                                 </a>
+                              )}
+                              {event.featured && (
+                                <div className="flex flex-wrap gap-2 mt-4">
+                                  {[
+                                    { key: "events.resAgenda", icon: FileText, href: "" },
+                                    { key: "events.resRegister", icon: ClipboardList, href: "" },
+                                    { key: "events.resPoster", icon: ImageIcon, href: "" },
+                                  ].map(({ key, icon: Icon, href }) =>
+                                    href ? (
+                                      <a key={key} href={href} target="_blank" rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#BE1E2D] text-white text-sm font-medium hover:bg-[#a01825] transition-colors">
+                                        <Icon className="w-4 h-4" />{t(key)}
+                                      </a>
+                                    ) : (
+                                      <span key={key} aria-disabled="true"
+                                        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[#BE1E2D]/30 bg-white text-[#BE1E2D]/70 text-sm font-medium cursor-not-allowed">
+                                        <Icon className="w-4 h-4" />{t(key)}
+                                        <span className="text-[10px] uppercase tracking-wide bg-[#BE1E2D]/10 px-1.5 py-0.5 rounded">{t("events.resSoon")}</span>
+                                      </span>
+                                    )
+                                  )}
+                                </div>
                               )}
                               {event.link && (
                                 <span className="inline-flex items-center gap-1 mt-3 text-sm font-medium text-[#BE1E2D]">

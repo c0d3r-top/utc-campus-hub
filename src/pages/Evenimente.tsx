@@ -1,13 +1,33 @@
-import { Calendar, MapPin, Clock, Users, ChevronRight, Video, Images, FileText, ClipboardList, Image as ImageIcon } from "lucide-react";
+import { Calendar, MapPin, Clock, Users, ChevronRight, ChevronDown, Video, Images, FileText, ClipboardList, Image as ImageIcon } from "lucide-react";
 import UTCNHeader from "@/components/UTCNHeader";
 import ProjectFooter from "@/components/ProjectFooter";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Calendar as CalendarComponent } from "@/components/ui/calendar";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const Evenimente = () => {
   const { t } = useLanguage();
   const [date, setDate] = useState<Date | undefined>(new Date());
+  const [agendaOpen, setAgendaOpen] = useState(false);
+  const agendaRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!agendaOpen) return;
+    const onDocMouseDown = (e: MouseEvent) => {
+      if (agendaRef.current && !agendaRef.current.contains(e.target as Node)) {
+        setAgendaOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setAgendaOpen(false);
+    };
+    document.addEventListener("mousedown", onDocMouseDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onDocMouseDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [agendaOpen]);
 
   // Sample upcoming events - these can be replaced with real data
   const upcomingEvents = [
@@ -252,9 +272,44 @@ const Evenimente = () => {
                               )}
                               {event.featured && (
                                 <div className="flex flex-wrap gap-2 mt-4">
+                                  <div ref={agendaRef} className="relative">
+                                    <button
+                                      type="button"
+                                      aria-expanded={agendaOpen}
+                                      aria-haspopup="true"
+                                      onClick={() => setAgendaOpen((v) => !v)}
+                                      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#BE1E2D] text-white text-sm font-medium hover:bg-[#a01825] transition-colors"
+                                    >
+                                      <FileText className="w-4 h-4" />
+                                      {t("events.resAgenda")}
+                                      <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${agendaOpen ? "rotate-180" : ""}`} />
+                                    </button>
+                                    {agendaOpen && (
+                                      <div className="absolute left-0 top-full mt-2 z-20 min-w-[220px] rounded-lg border border-[#BE1E2D]/20 bg-white shadow-lg overflow-hidden">
+                                        <a
+                                          href="/agenda-conferinta-impact-utcn-ro.pdf"
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          onClick={() => setAgendaOpen(false)}
+                                          className="flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#2b2b2b] hover:bg-[#BE1E2D]/5 transition-colors"
+                                        >
+                                          <FileText className="w-4 h-4 text-[#BE1E2D]" />
+                                          {t("events.agendaRo")}
+                                        </a>
+                                        <a
+                                          href="/agenda-conferinta-impact-utcn-en.pdf"
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          onClick={() => setAgendaOpen(false)}
+                                          className="flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#2b2b2b] border-t border-gray-100 hover:bg-[#BE1E2D]/5 transition-colors"
+                                        >
+                                          <FileText className="w-4 h-4 text-[#BE1E2D]" />
+                                          {t("events.agendaEn")}
+                                        </a>
+                                      </div>
+                                    )}
+                                  </div>
                                   {[
-                                    { key: "events.resAgendaRo", icon: FileText, href: "/agenda-conferinta-impact-utcn-ro.pdf" },
-                                    { key: "events.resAgendaEn", icon: FileText, href: "/agenda-conferinta-impact-utcn-en.pdf" },
                                     { key: "events.resRegister", icon: ClipboardList, href: "" },
                                     { key: "events.resPoster", icon: ImageIcon, href: "" },
                                   ].map(({ key, icon: Icon, href }) =>

@@ -253,7 +253,8 @@ const Evenimente = () => {
                               {event.featured && (
                                 <div className="flex flex-wrap gap-2 mt-4">
                                   {[
-                                    { key: "events.resAgenda", icon: FileText, href: "" },
+                                    { key: "events.resAgendaRo", icon: FileText, href: "/agenda-conferinta-impact-utcn-ro.pdf" },
+                                    { key: "events.resAgendaEn", icon: FileText, href: "/agenda-conferinta-impact-utcn-en.pdf" },
                                     { key: "events.resRegister", icon: ClipboardList, href: "" },
                                     { key: "events.resPoster", icon: ImageIcon, href: "" },
                                   ].map(({ key, icon: Icon, href }) =>

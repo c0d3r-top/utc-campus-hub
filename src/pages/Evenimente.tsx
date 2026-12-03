@@ -310,7 +310,7 @@ const Evenimente = () => {
                                     )}
                                   </div>
                                   {[
-                                    { key: "events.resRegister", icon: ClipboardList, href: "" },
+                                    { key: "events.resRegister", icon: ClipboardList, href: "https://docs.google.com/forms/d/e/1FAIpQLSeFwaep30fp73HVmJwLnuYhWOH9tBGGC8HRtfdg8ApGwp_X4g/viewform?usp=publish-editor" },
                                     { key: "events.resPoster", icon: ImageIcon, href: "/afis-conferinta-impact-utcn.jpg" },
                                   ].map(({ key, icon: Icon, href }) =>
                                     href ? (

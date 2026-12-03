@@ -311,7 +311,7 @@ const Evenimente = () => {
                                   </div>
                                   {[
                                     { key: "events.resRegister", icon: ClipboardList, href: "" },
-                                    { key: "events.resPoster", icon: ImageIcon, href: "" },
+                                    { key: "events.resPoster", icon: ImageIcon, href: "/afis-conferinta-impact-utcn.jpg" },
                                   ].map(({ key, icon: Icon, href }) =>
                                     href ? (
                                       <a key={key} href={href} target="_blank" rel="noopener noreferrer"
